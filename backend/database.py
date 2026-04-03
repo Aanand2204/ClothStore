@@ -2,8 +2,8 @@ from pymongo import MongoClient
 from dotenv import load_dotenv
 import os
 
-# Load environment variables from .env file
-load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), ".env"))
+# Load environment variables from .env file at root
+load_dotenv(dotenv_path=os.path.join(os.getcwd(), ".env"))
 
 # Get MongoDB connection string from environment
 MONGO_URI = os.getenv("MONGO_URI")

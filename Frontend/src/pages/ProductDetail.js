@@ -1,0 +1,58 @@
+import { state } from '../services/state';
+import { fetchProducts } from '../services/api';
+import { renderHeader } from '../components/Header';
+
+export async function renderProductDetail(id) {
+  const data = await fetchProducts();
+  const product = data.find(p => p.id === id);
+  
+  if (!product) {
+    document.getElementById('app').innerHTML = `
+      ${renderHeader()}
+      <div class="loading">Loading...</div>
+    `;
+    return;
+  }
+  
+  document.getElementById('app').innerHTML = `
+    ${renderHeader()}
+    <div class="product-detail">
+      <button class="back-btn" id="backBtn">← Back to Products</button>
+      <div class="product-detail-grid">
+        <div class="product-detail-image">
+          <img src="${product.image || 'https://via.placeholder.com/500x500?text=Product+Image'}" alt="${product.name}" />
+        </div>
+        <div class="product-detail-info">
+          <span class="product-detail-category">${product.category}</span>
+          <h1>${product.name}</h1>
+          <p class="product-detail-price">₹${product.price}</p>
+          <p class="product-detail-desc">${product.description}</p>
+          ${product.size && product.size.length > 0 ? `
+            <div class="option-group">
+              <h3 class="option-label">Sizes:</h3>
+              <div class="option-values">
+                ${product.size.map(s => `<span class="option-value">${s}</span>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+          ${product.color && product.color.length > 0 ? `
+            <div class="option-group">
+              <h3 class="option-label">Colors:</h3>
+              <div class="option-values">
+                ${product.color.map(c => `<span class="option-value">${c}</span>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+          <div class="detail-actions">
+            <button class="detail-btn detail-btn-primary" onclick="alert('Added to cart')">Add to Cart</button>
+            <button class="detail-btn detail-btn-secondary">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  
+  document.getElementById('backBtn')?.addEventListener('click', () => {
+    window.history.back();
+  });
+}
