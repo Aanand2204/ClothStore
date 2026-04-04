@@ -61,5 +61,5 @@ jobs:
            -e MONGO_URI="${{ secrets.MONGO_URI }}" \
            -e GROQ_API_KEY="${{ secrets.GROQ_API_KEY }}" \
            -e PRODUCTION="true" \
-           -p 80:8000 \
+           -p 8080:8080 \
            "${{ steps.login-ecr.outputs.registry }}"/"${{ secrets.ECR_REPO }}":latest

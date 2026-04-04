@@ -61,4 +61,4 @@ if __name__ == "__main__":
     
     # Start the backend server
     print(f"⚙️ Starting {'PRODUCTION' if PRODUCTION else 'DEVELOPMENT'} backend server (FastAPI)...")
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=8080)
